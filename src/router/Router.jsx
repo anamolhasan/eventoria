@@ -5,6 +5,7 @@ import About from "../pages/About";
 import Error from "../pages/Error";
 import Login from "../pages/Login";
 import SignIn from "../pages/SignIn";
+import Loading from "../components/Loading";
 
 
 
@@ -16,7 +17,9 @@ export const router = createBrowserRouter([
         children:[
             {
                 index:true,
-                Component:Home
+                Component:Home,
+                hydrateFallbackElement: <Loading />,
+                loader:()=> fetch('/eventoria.json')
             },
             {
                 path:'about',

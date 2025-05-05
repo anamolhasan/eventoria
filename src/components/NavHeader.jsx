@@ -11,7 +11,7 @@ const navItems = [
 const NavHeader = () => {
   return (
     <div className=' hidden space-x-3 lg:flex items-center'>
-       {navItems.map((item)=> <ul >  
+       {navItems.map((item)=> <ul key={item.label}>  
         <NavLink className='' to={item.path}>{item.label}</NavLink>
         </ul> )}
        

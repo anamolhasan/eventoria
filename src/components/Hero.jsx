@@ -6,7 +6,7 @@ import banner from '../assets/banner1.jpg'
 const Hero = () => {
   return (
     <div>
-        <section className="dark:bg-gray-100 dark:text-gray-800">
+        <section className="dark:bg-gray-100 dark:text-gray-800 bg-gray-200">
 	<div className="container flex flex-col justify-center p-6 mx-auto sm:py-12 lg:py-24 lg:flex-row lg:justify-between">
 		<div className="flex flex-col justify-center p-6 text-center rounded-sm lg:max-w-md xl:max-w-lg lg:text-left">
 			<h1 className="text-5xl font-bold leading-none sm:text-5xl">Ac mattis
