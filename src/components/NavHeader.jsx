@@ -1,0 +1,22 @@
+import React from 'react'
+import { NavLink } from 'react-router'
+
+
+const navItems = [
+    {path:'/', label:'Home' },
+    {path:'/about', label:'About' },
+    {path:'/contact', label:'Contact' },
+]
+
+const NavHeader = () => {
+  return (
+    <div className=' hidden space-x-3 lg:flex items-center'>
+       {navItems.map((item)=> <ul >  
+        <NavLink className='' to={item.path}>{item.label}</NavLink>
+        </ul> )}
+       
+    </div>
+  )
+}
+
+export default NavHeader
