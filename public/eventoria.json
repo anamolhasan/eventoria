@@ -1,0 +1,123 @@
+[
+    {
+      "id": 1,
+      "name": "Tech Tomorrow Conference",
+      "category": "Tech",
+      "date": "2025-06-12",
+      "location": "Dhaka, Bangladesh",
+      "entryFee": "৳500",
+      "thumbnail": "https://i.ibb.co/vjYRCJj/tech-event.jpg",
+      "description": "A conference exploring the future of technology, AI, and innovation.",
+      "organizer": "FutureTech BD",
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "name": "Dhaka Art Carnival",
+      "category": "Art",
+      "date": "2025-05-25",
+      "location": "Dhaka Art Gallery",
+      "entryFee": "Free",
+      "thumbnail": "https://i.ibb.co/pd5BMxJ/art-event.jpg",
+      "description": "An exhibition of modern and traditional art by Bangladeshi artists.",
+      "organizer": "Dhaka Art Society",
+      "rating": 4.6
+    },
+    {
+      "id": 3,
+      "name": "Startup Founders Meetup",
+      "category": "Business",
+      "date": "2025-07-03",
+      "location": "Chattogram IT Park",
+      "entryFee": "৳300",
+      "thumbnail": "https://i.ibb.co/9wWRXvD/startup-meet.jpg",
+      "description": "Networking for startup founders, investors, and entrepreneurs.",
+      "organizer": "Chattogram Startups",
+      "rating": 4.7
+    },
+    {
+      "id": 4,
+      "name": "Women in Tech Bootcamp",
+      "category": "Workshop",
+      "date": "2025-06-18",
+      "location": "Sylhet Tech Hub",
+      "entryFee": "৳200",
+      "thumbnail": "https://i.ibb.co/NV7BfrL/women-tech.jpg",
+      "description": "Empowering women through tech-based skill development.",
+      "organizer": "WomenCode BD",
+      "rating": 4.9
+    },
+    {
+      "id": 5,
+      "name": "National Football Championship",
+      "category": "Sports",
+      "date": "2025-06-30",
+      "location": "Bangabandhu Stadium",
+      "entryFee": "৳150",
+      "thumbnail": "https://i.ibb.co/Fs7M2d3/football.jpg",
+      "description": "Top football clubs across Bangladesh compete for the title.",
+      "organizer": "BD Football Federation",
+      "rating": 4.5
+    },
+    {
+      "id": 6,
+      "name": "Creative Photography Workshop",
+      "category": "Photography",
+      "date": "2025-05-28",
+      "location": "Rajshahi Club",
+      "entryFee": "৳250",
+      "thumbnail": "https://i.ibb.co/XZ3HYW4/photography.jpg",
+      "description": "A workshop on modern and street photography techniques.",
+      "organizer": "Rajshahi Shutterbugs",
+      "rating": 4.4
+    },
+    {
+      "id": 7,
+      "name": "Bookworms Reading Fest",
+      "category": "Literature",
+      "date": "2025-06-10",
+      "location": "Dhaka Public Library",
+      "entryFee": "৳100",
+      "thumbnail": "https://i.ibb.co/4ZJ5xM5/reading.jpg",
+      "description": "A day-long celebration of books, authors, and storytelling.",
+      "organizer": "BanglaReaders",
+      "rating": 4.3
+    },
+    {
+      "id": 8,
+      "name": "Bangladesh Comic Con",
+      "category": "Entertainment",
+      "date": "2025-08-15",
+      "location": "BICC, Dhaka",
+      "entryFee": "৳400",
+      "thumbnail": "https://i.ibb.co/dkPMt8c/comic.jpg",
+      "description": "Comics, cosplay, merch & more! The biggest fan gathering.",
+      "organizer": "BD Otaku Alliance",
+      "rating": 4.6
+    },
+    {
+      "id": 9,
+      "name": "Sustainable Living Workshop",
+      "category": "Environment",
+      "date": "2025-07-05",
+      "location": "Green Park Convention Center",
+      "entryFee": "Free",
+      "thumbnail": "https://i.ibb.co/6Wv7RLP/sustainable.jpg",
+      "description": "Learn how to lead an eco-friendly and sustainable lifestyle.",
+      "organizer": "GreenBangla",
+      "rating": 4.2
+    },
+    {
+      "id": 10,
+      "name": "BD Film Awards Night",
+      "category": "Film",
+      "date": "2025-09-20",
+      "location": "Star Cineplex, Bashundhara",
+      "entryFee": "৳800",
+      "thumbnail": "https://i.ibb.co/hV3L3x1/film.jpg",
+      "description": "A glamorous evening celebrating the best of Bangladeshi cinema.",
+      "organizer": "BD Cine Forum",
+      "rating": 4.9
+    }
+  ]
+  
