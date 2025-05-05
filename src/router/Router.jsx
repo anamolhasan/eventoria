@@ -6,6 +6,7 @@ import Error from "../pages/Error";
 import Login from "../pages/Login";
 import SignIn from "../pages/SignIn";
 import Loading from "../components/Loading";
+import DynamicCard from "../components/DynamicCard";
 
 
 
@@ -18,6 +19,12 @@ export const router = createBrowserRouter([
             {
                 index:true,
                 Component:Home,
+                hydrateFallbackElement: <Loading />,
+                loader:()=> fetch('/eventoria.json')
+            },
+            {
+                path:'dynamic/:id',
+                Component: DynamicCard,
                 hydrateFallbackElement: <Loading />,
                 loader:()=> fetch('/eventoria.json')
             },
