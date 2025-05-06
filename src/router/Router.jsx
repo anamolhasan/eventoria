@@ -5,7 +5,6 @@ import About from "../pages/About";
 import Error from "../pages/Error";
 import Loading from "../components/Loading";
 import DynamicCard from "../components/DynamicCard";
-
 import Register from "../pages/register/Register";
 import Login from "../pages/register/Login";
 
