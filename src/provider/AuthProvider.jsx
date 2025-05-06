@@ -11,16 +11,19 @@ const AuthProvider = ( {children}) => {
 
     //  create user
    const createUser = (email, password) => {
+    setLoading(true)
       return createUserWithEmailAndPassword(auth,email,password)
    }
 
     //   signin user
     const signinUser = (email, password) => {
+        setLoading(true)
        return signInWithEmailAndPassword(auth, email, password)
     }
 
     // sign out user
     const signOutUser = () => {
+        setLoading(true)
         signOut(auth)
     }
 
