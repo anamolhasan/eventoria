@@ -3,10 +3,11 @@ import RootLayout from "../RootLayout/RootLayout";
 import Home from "../pages/Home";
 import About from "../pages/About";
 import Error from "../pages/Error";
-import Login from "../pages/Login";
-import SignIn from "../pages/SignIn";
 import Loading from "../components/Loading";
 import DynamicCard from "../components/DynamicCard";
+
+import Register from "../pages/register/Register";
+import Login from "../pages/register/Login";
 
 
 
@@ -31,15 +32,16 @@ export const router = createBrowserRouter([
             {
                 path:'about',
                 Component: About
+            },
+            {
+                path:'login',
+                Component:Login
+            },
+            {
+                path:'register',
+                Component:Register
             }
         ],
     },
-    {
-        path:'login',
-        Component:Login
-    },
-    {
-        path:'signin',
-        Component:SignIn
-    }
+    
 ])
