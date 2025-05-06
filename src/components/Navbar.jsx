@@ -1,8 +1,20 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import NavHeader from './NavHeader'
 import { Link } from 'react-router'
+import { AuthContext } from '../provider/AuthContext'
 
 const Navbar = () => {
+  const {user, signOutUser}= useContext(AuthContext)
+
+  const handleSignOut = () => {
+	signOutUser()
+	 .then(()=>{
+		alert('sign out successfully')
+	 })
+	 .catch(error => {
+		console.log(error)
+	  })
+  }
   return (
     <header className="p-4 dark:bg-gray-100 dark:text-gray-800">
 	<div className="container flex justify-between h-16 mx-auto">
@@ -14,6 +26,7 @@ const Navbar = () => {
 		<div className="items-center flex-shrink-0 hidden lg:flex">
 			<Link to={'/login'} className="self-center px-8 py-3 rounded">Log In</Link>
 			<Link to={'/register'} className="self-center px-8 py-3 font-semibold rounded dark:bg-violet-600 dark:text-gray-50">Register</Link>
+			<button onClick={handleSignOut} className='btn btn-active'>Sign out</button>
 		</div>
 		<button className="p-4 lg:hidden">
 			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6 dark:text-gray-800">

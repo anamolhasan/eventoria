@@ -7,40 +7,46 @@ import Loading from "../components/Loading";
 import DynamicCard from "../components/DynamicCard";
 import Register from "../pages/register/Register";
 import Login from "../pages/register/Login";
-
-
+import PrivateRoute from "../provider/PrivateRoute";
 
 export const router = createBrowserRouter([
-    {
-        path:'/',
-        Component: RootLayout,
-        errorElement:<Error />,
-        children:[
-            {
-                index:true,
-                Component:Home,
-                hydrateFallbackElement: <Loading />,
-                loader:()=> fetch('/eventoria.json')
-            },
-            {
-                path:'dynamic/:id',
-                Component: DynamicCard,
-                hydrateFallbackElement: <Loading />,
-                loader:()=> fetch('/eventoria.json')
-            },
-            {
-                path:'about',
-                Component: About
-            },
-            {
-                path:'login',
-                Component:Login
-            },
-            {
-                path:'register',
-                Component:Register
-            }
-        ],
-    },
-    
-])
+  {
+    path: "/",
+    Component: RootLayout,
+    errorElement: <Error />,
+    children: [
+      {
+        index: true,
+        Component: Home,
+        hydrateFallbackElement: <Loading />,
+        loader: () => fetch("/eventoria.json"),
+      },
+      {
+        path: "dynamic/:id",
+        hydrateFallbackElement: <Loading />,
+        loader: () => fetch("/eventoria.json"),
+        element: (
+          <PrivateRoute>
+            <DynamicCard />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "about",
+        element: (
+          <PrivateRoute>
+             <About />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "login",
+        Component: Login,
+      },
+      {
+        path: "register",
+        Component: Register,
+      },
+    ],
+  },
+]);

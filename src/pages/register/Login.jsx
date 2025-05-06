@@ -1,14 +1,15 @@
-import React, { use, useContext } from "react";
+import React, { useContext } from "react";
 import { FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
-import { Link } from "react-router";
-import AuthProvider from "../../provider/AuthProvider";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 
 const Login = () => {
-  const user = useContext(AuthContext) || {}
-  if (!user) return <p>Loading user info...</p>;
-  // console.log(user)
-
+  const {user, signinUser} = useContext(AuthContext) || {}
+  // if (!user) return <p>Loading user info...</p>;
+  console.log(user)
+   const location = useLocation()
+   const navigate = useNavigate()
+   const from = location.state?.from?.pathname || '/';
 
   const handleLogin = (e) => {
     e.preventDefault()
@@ -16,7 +17,13 @@ const Login = () => {
     const email = e.target.email.value 
     const password = e.target.password.value 
 
-    console.log({email,password})
+    signinUser(email, password)
+    .then((result) => {
+      navigate(from, { replace: true });
+    })
+      .catch((error) => {
+        console.log(error);
+      });
 
   }
   return (

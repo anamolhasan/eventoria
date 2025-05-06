@@ -5,7 +5,7 @@ import { AuthContext } from '../../provider/AuthContext';
 
 const Register = () => {
 
-  const {createUser} = use(AuthContext)
+  const {createUser,setUser} = use(AuthContext)
   
   const handleRegister = (e) => {
     e.preventDefault()
@@ -22,6 +22,7 @@ const Register = () => {
       .then(result => {
         const user = result.user
         console.log(user)
+        setUser(user)
       })
       .catch(error => {
         const errorCode = error.code;
