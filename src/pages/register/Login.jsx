@@ -1,10 +1,11 @@
-import React, { useContext } from "react";
-import { FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
+import React, { useContext, useState } from "react";
+import { FaEye, FaEyeSlash, FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 
 const Login = () => {
   const {user, signinUser} = useContext(AuthContext) || {}
+  const [showPassword, setShowPassword] = useState(false)
   // if (!user) return <p>Loading user info...</p>;
   console.log(user)
    const location = useLocation()
@@ -26,8 +27,14 @@ const Login = () => {
       });
 
   }
+
+  const togglePassword = () => {
+    setShowPassword(!showPassword);
+  };
+
   return (
-    <div className="w-full max-w-md mx-auto bg-gray-900 text-white p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
+   <div className="">
+       <div className="w-full bg-gray-200 max-w-md mx-auto my-20 border p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
       <h1 className="text-2xl font-bold text-center">Login</h1>
       <form onSubmit={handleLogin} noValidate="" action="" className="space-y-6">
         <div className="space-y-1 text-sm">
@@ -39,27 +46,35 @@ const Login = () => {
             name="email"
             id="email"
             placeholder="enter your email"
-            className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
+            className="w-full px-4 py-3 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
           />
         </div>
         <div className="space-y-1 text-sm">
           <label htmlFor="password" className="block dark:text-gray-600">
             Password
           </label>
+          <div className="relative">
           <input
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             name="password"
             id="password"
             placeholder="Password"
-            className="w-full px-4 py-3 rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
+            className="w-full px-4 py-3 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
           />
+          <button
+          type="button"
+          onClick={togglePassword}
+          className="absolute text-2xl right-2 top-3  text-gray-600">
+            {showPassword ? <FaEyeSlash/> : <FaEye/>}
+          </button>
+          </div>
           <div className="flex justify-end text-xs dark:text-gray-600">
             <a rel="noopener noreferrer" href="#">
               Forgot Password?
             </a>
           </div>
         </div>
-        <button type="submit" className="btn block w-full p-3 text-center rounded-sm dark:text-gray-50 dark:bg-violet-600">
+        <button type="submit" className="btn btn-secondary block  w-full p-3 text-center rounded-sm dark:text-gray-50 dark:bg-violet-600">
           Sign in
         </button>
       </form>
@@ -88,6 +103,7 @@ const Login = () => {
         </Link>
       </p>
     </div>
+   </div>
   );
 };
 
