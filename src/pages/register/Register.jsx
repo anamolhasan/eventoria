@@ -5,7 +5,7 @@ import { AuthContext } from '../../provider/AuthContext';
 
 const Register = () => {
 const [showPassword, setShowPassword] = useState(false)
-  const {createUser,setUser, updateUser} = use(AuthContext)
+  const {createUser,setUser, updateUser, signinGoogle} = use(AuthContext)
   const location = useLocation()
   const navigate = useNavigate()
   const from = location.state?.from?.pathname || '/';
@@ -39,6 +39,17 @@ const [showPassword, setShowPassword] = useState(false)
         const errorMessage = error.message;
       })
   }
+
+  const handleGoogleLogin = () => {
+    signinGoogle()
+      .then(result => {
+        navigate(from, { replace: true });
+      })
+      .catch(error => {
+        console.error("Google login failed", error);
+      });
+  };
+
 
   const togglePassword = () => {
     setShowPassword(!showPassword);
@@ -121,7 +132,7 @@ const [showPassword, setShowPassword] = useState(false)
           <div className="flex-1 h-px sm:w-16 dark:bg-gray-300"></div>
         </div>
         <div className="flex justify-center space-x-4">
-          <button aria-label="Log in with Google" className="p-3 rounded-sm">
+          <button onClick={handleGoogleLogin} aria-label="Log in with Google" className="p-3 rounded-sm">
             <FaGoogle />
           </button>
           <button aria-label="Log in with Twitter" className="p-3 rounded-sm">

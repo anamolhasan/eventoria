@@ -2,12 +2,13 @@ import React, { useContext, useState } from "react";
 import { FaEye, FaEyeSlash, FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
+import { Helmet } from "react-helmet";
 
 const Login = () => {
-  const {user, signinUser} = useContext(AuthContext) || {}
+  const {user, signinUser,signinGoogle} = useContext(AuthContext) || {}
   const [showPassword, setShowPassword] = useState(false)
   // if (!user) return <p>Loading user info...</p>;
-  console.log(user)
+  // console.log(user)
    const location = useLocation()
    const navigate = useNavigate()
    const from = location.state?.from?.pathname || '/';
@@ -26,7 +27,24 @@ const Login = () => {
         console.log(error);
       });
 
+      // signinGoogle(email, password)
+      // .then((results) => {
+      //   navigate(from, { replace: true });
+      // })
+      //   .catch((error) => {
+      //     console.log(error);
+      //   });
   }
+
+  const handleGoogleLogin = () => {
+    signinGoogle()
+      .then(result => {
+        navigate(from, { replace: true });
+      })
+      .catch(error => {
+        console.error("Google login failed", error);
+      });
+  };
 
   const togglePassword = () => {
     setShowPassword(!showPassword);
@@ -34,6 +52,10 @@ const Login = () => {
 
   return (
    <div className="">
+      <Helmet>
+        <title>Sign In | Eventoria</title>
+        <meta name="description" content="This is your profile page on Eventoria." />
+      </Helmet>
        <div className="w-full bg-gray-200 max-w-md mx-auto my-20 border p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
       <h1 className="text-2xl font-bold text-center">Login</h1>
       <form onSubmit={handleLogin} noValidate="" action="" className="space-y-6">
@@ -86,7 +108,7 @@ const Login = () => {
         <div className="flex-1 h-px sm:w-16 dark:bg-gray-300"></div>
       </div>
       <div className="flex justify-center space-x-4">
-        <button aria-label="Log in with Google" className="p-3 rounded-sm">
+        <button   onClick={handleGoogleLogin} aria-label="Log in with Google" className="p-3 rounded-sm">
           <FaGoogle />
         </button>
         <button aria-label="Log in with Twitter" className="p-3 rounded-sm">
