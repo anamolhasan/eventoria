@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../provider/AuthContext'
 import { getAuth } from 'firebase/auth'
+import { Helmet } from 'react-helmet'
 
 const Profile = () => {
   const {user,updateUser, setUser} = useContext(AuthContext)
@@ -40,9 +41,10 @@ const Profile = () => {
   
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white shadow rounded-xl">
-      {/* <Helmet> */}
-        <title>My Profile | Event Explorer</title>
-      {/* </Helmet> */}
+       <Helmet>
+        <title>My Profile | Eventoria</title>
+        <meta name="description" content="This is your profile page on Eventoria." />
+      </Helmet>
       <h2 className="text-2xl font-bold mb-4 text-center">My Profile</h2>
       <div className="text-center mb-6">
         <img
