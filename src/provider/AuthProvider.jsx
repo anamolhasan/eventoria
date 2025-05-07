@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { AuthContext } from './AuthContext'
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
 import { app } from '../firebase/firebase.config';
 
 const AuthProvider = ( {children}) => {
@@ -21,10 +21,16 @@ const AuthProvider = ( {children}) => {
        return signInWithEmailAndPassword(auth, email, password)
     }
 
+    // update user
+    const updateUser = (updateData) => {
+      setLoading(true)
+     return updateProfile(auth.currentUser, updateData)
+    }
+
     // sign out user
     const signOutUser = () => {
         setLoading(true)
-        signOut(auth)
+      return  signOut(auth)
     }
 
 
@@ -44,8 +50,10 @@ const AuthProvider = ( {children}) => {
         user,
         setUser,
         loading,
+        setLoading,
         createUser,
         signinUser,
+        updateUser,
         signOutUser
     }
 

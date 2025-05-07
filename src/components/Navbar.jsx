@@ -6,7 +6,7 @@ import { FaUser } from "react-icons/fa";
 
 const Navbar = () => {
   const { user, signOutUser } = useContext(AuthContext);
-
+  console.log(user)
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
@@ -32,11 +32,12 @@ const Navbar = () => {
         <div className="items-center flex-shrink-0 hidden lg:flex">
           {user ? (
             <>
-              <span>{user.email}</span>
+              {/* <span>{user.displayName}</span> */}
               <div className="relative group">
-                <FaUser className="mr-5 border size-10 rounded-full p-1 cursor-pointer" />
-                <div className="absolute -bottom-8 mb-2 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">
-                  {user?.email}
+                {/* <FaUser className="mr-5 border size-10 rounded-full p-1 cursor-pointer" /> */}
+                <img className="mr-5 border size-10 rounded-full p-1 cursor-pointer" src={user?.photoURL} alt="" />
+                <div className="absolute w-20 -left-20 top-5 mb-2 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">
+                  {user?.displayName}
                 </div>
               </div>
 

@@ -1,11 +1,14 @@
 import React, { use } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
 import { AuthContext } from '../../provider/AuthContext';
 
 const Register = () => {
 
-  const {createUser,setUser} = use(AuthContext)
+  const {createUser,setUser, updateUser} = use(AuthContext)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const from = location.state?.from?.pathname || '/';
   
   const handleRegister = (e) => {
     e.preventDefault()
@@ -16,13 +19,20 @@ const Register = () => {
     const email = form.email.value 
     const password = form.password.value 
 
-    console.log({name,photo,email,password})
+    // console.log({name,photo,email,password})
 
     createUser(email, password)
       .then(result => {
         const user = result.user
-        console.log(user)
-        setUser(user)
+        updateUser({displayName:name, photoURL:photo})
+         .then(()=>{
+          setUser({...user, displayName:name, photoURL:photo})
+          navigate(from, { replace: true });
+         }).catch((error) => {
+          // An error occurred
+          console.log(error.massage)
+          setUser(user)
+        });
       })
       .catch(error => {
         const errorCode = error.code;
