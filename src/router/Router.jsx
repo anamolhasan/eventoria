@@ -8,6 +8,7 @@ import DynamicCard from "../components/DynamicCard";
 import Register from "../pages/register/Register";
 import Login from "../pages/register/Login";
 import PrivateRoute from "../provider/PrivateRoute";
+import Profile from "../pages/Profile";
 
 export const router = createBrowserRouter([
   {
@@ -35,7 +36,7 @@ export const router = createBrowserRouter([
         path: "about",
         element: (
           <PrivateRoute>
-             <About />
+            <About />
           </PrivateRoute>
         ),
       },
@@ -47,6 +48,15 @@ export const router = createBrowserRouter([
         path: "register",
         Component: Register,
       },
+      {
+        path: "profile",
+        element: (
+          <PrivateRoute>
+            <Profile />
+          </PrivateRoute>
+        ),
+      },
     ],
   },
+  
 ]);

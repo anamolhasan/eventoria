@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 import NavHeader from "./NavHeader";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 import { FaUser } from "react-icons/fa";
 
 const Navbar = () => {
   const { user, signOutUser } = useContext(AuthContext);
   console.log(user)
+  const navigate = useNavigate()
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
@@ -35,7 +36,8 @@ const Navbar = () => {
               {/* <span>{user.displayName}</span> */}
               <div className="relative group">
                 {/* <FaUser className="mr-5 border size-10 rounded-full p-1 cursor-pointer" /> */}
-                <img className="mr-5 border size-10 rounded-full p-1 cursor-pointer" src={user?.photoURL} alt="" />
+                <img onClick={()=>navigate('/profile')} className="mr-5 border size-8 rounded-full p-1 cursor-pointer" src={user?.photoURL} alt="" />
+                <p className="text-xs">Profile</p>
                 <div className="absolute w-20 -left-20 top-5 mb-2 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">
                   {user?.displayName}
                 </div>

@@ -23,9 +23,17 @@ const AuthProvider = ( {children}) => {
 
     // update user
     const updateUser = (updateData) => {
-      setLoading(true)
-     return updateProfile(auth.currentUser, updateData)
-    }
+      setLoading(true);
+      return updateProfile(auth.currentUser, updateData)
+        .finally(() => {
+          setLoading(false); // ✅ লোডিং বন্ধ করা হচ্ছে
+        });
+    };
+
+    // update profile
+    // const updateProfiles = () => {
+    //   updatePr
+    // }
 
     // sign out user
     const signOutUser = () => {
