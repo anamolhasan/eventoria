@@ -1,45 +1,40 @@
-# 🎊 Eventoria
+# 🎉 Eventoria
 
-**Eventoria** is a modern event management platform built using **React 19**, **Tailwind CSS**, and **Firebase**. It allows users to explore, manage, and participate in events with a smooth and responsive interface.
+## 📌 Project Purpose
+
+**Eventoria** is an event management web application that allows users to browse various events, view details, and participate or book as needed. It aims to provide easy access to event-related information and offers an interactive and responsive user experience.
+
+## 🌐 Live URL
+
+🔗 [Live Demo](https://your-live-site-url.com) <!-- Replace with your actual live site URL -->
+
+## ⭐ Key Features
+
+- Event browsing and filtering functionality  
+- Detailed individual event pages  
+- Firebase Authentication (Sign In / Sign Up)  
+- Fully responsive design using Tailwind CSS and DaisyUI  
+- Interactive UI built with React and React Router  
+- Real-time Toast notifications  
+- SEO optimization using React Helmet  
+- Modern sliders and carousels using Swiper
+
+## 📦 Used npm Packages
+
+### ➤ Dependencies:
+- **react** – Frontend library  
+- **react-router** – SPA routing  
+- **firebase** – For authentication and backend services  
+- **react-helmet** – For SEO and head tag management  
+- **react-icons** – For icons  
+- **react-toastify** – For notifications  
+- **swiper** – For implementing sliders  
+- **tailwindcss** – Utility-first CSS framework  
+
+### ➤ Dev Dependencies:
+- **vite** – Build tool  
+- **daisyui** – Prebuilt Tailwind UI components
 
 ---
-## 🔗 Live Demo
 
-👉 [Click here to view the live site](https://your-live-site-link.com)
-
----
-
-## ✨ Key Features
-
-- ✅ Modern UI with **Tailwind CSS** and **DaisyUI**
-- 🔐 User authentication and data handling via **Firebase**
-- 🔄 Dynamic routing using **React Router v7**
-- 🧠 SEO optimization with **React Helmet**
-- 🔔 Toast notifications using **React Toastify**
-- 🖼️ Beautiful sliders/carousels using **Swiper**
-- 💡 Icon support with **React Icons**
-
----
-
-## 🧰 Tech Stack
-
-| Tech            | Version |
-|-----------------|---------|
-| React           | 19.0.0  |
-| Firebase        | 11.6.1  |
-| Tailwind CSS    | 4.1.5   |
-| DaisyUI         | 5.0.35  |
-| React Router    | 7.5.3   |
-| React Helmet    | 6.1.0   |
-| React Toastify  | 11.0.5  |
-| Swiper          | 11.2.6  |
-| Vite            | 6.3.1   |
-
----
-
-## 🚀 Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/eventoria.git
-   cd eventoria
+> This file is ready to use as your main `README.md` on GitHub. Be sure to replace the live URL with your actual deployed link.
