@@ -24,7 +24,7 @@ const CardDetails = ({ evantoria }) => {
           </div>
           <Link to={`dynamic/${id}`}
             type="button"
-            className="flex items-center justify-center w-full p-3 font-semibold tracking-wide rounded-md dark:bg-violet-600 dark:text-gray-50 bg-primary"
+            className="flex items-center justify-center w-full p-3 font-semibold tracking-wide rounded-md dark:bg-violet-600 dark:text-gray-50 btn btn-outline btn-success"
           >
             View More
           </Link>

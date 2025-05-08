@@ -33,7 +33,7 @@ const Hero = () => {
 		 spaceBetween={10}
 		 navigation={true}
 		 pagination={{clickable:true}}
-		 className="mb-4 bg-green-700"
+		 className="mb-4 "
 	   >
 		 {/* {slides.map((slide, index) => (
 		   <SwiperSlide key={index}>

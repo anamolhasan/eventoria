@@ -9,6 +9,8 @@ import Register from "../pages/register/Register";
 import Login from "../pages/register/Login";
 import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
+import TermsAndConditions from "../pages/TermsAndConditions ";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +58,14 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+      {
+        path:'termsAndConditions',
+        Component:TermsAndConditions,
+      },
+      {
+        path:"privacy",
+        Component:PrivacyPolicy
+      }
     ],
   },
   

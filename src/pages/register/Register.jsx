@@ -2,6 +2,7 @@ import React, { use, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { FaEye, FaEyeSlash, FaGithub, FaGoogle, FaTwitter } from "react-icons/fa";
 import { AuthContext } from '../../provider/AuthContext';
+import { toast } from 'react-toastify';
 
 const Register = () => {
 const [showPassword, setShowPassword] = useState(false)
@@ -11,42 +12,65 @@ const [showPassword, setShowPassword] = useState(false)
   const from = location.state?.from?.pathname || '/';
   
   const handleRegister = (e) => {
-    e.preventDefault()
-
-    const form = e.target 
-    const name = form.name.value 
-    const photo = form.photo.value 
-    const email = form.email.value 
-    const password = form.password.value 
-
-    // console.log({name,photo,email,password})
-
+    e.preventDefault();
+  
+    const form = e.target;
+    const name = form.name.value;
+    const photo = form.photo.value;
+    const email = form.email.value;
+    const password = form.password.value;
+  
+    // Password validation
+    const errors = [];
+    if (!/[A-Z]/.test(password)) {
+      errors.push("পাসওয়ার্ডে অন্তত একটি বড় হাতের অক্ষর থাকতে হবে।");
+     
+    }
+    if (!/[a-z]/.test(password)) {
+      errors.push("পাসওয়ার্ডে অন্তত একটি ছোট হাতের অক্ষর থাকতে হবে।");
+    
+    }
+    if (password.length < 6) {
+      errors.push("পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।");
+   
+    }
+  
+    if (errors.length > 0) {
+      errors.forEach(err => toast.error(err));
+      return; // validation fail হলে নিচে আর যাবে না
+    }
+  
+    // Password valid হলে user create
     createUser(email, password)
       .then(result => {
-        const user = result.user
-        updateUser({displayName:name, photoURL:photo})
-         .then(()=>{
-          setUser({...user, displayName:name, photoURL:photo})
-          navigate(from, { replace: true });
-         }).catch((error) => {
-          // An error occurred
-          console.log(error.massage)
-          setUser(user)
-        });
+        const user = result.user;
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            toast.success("রেজিস্ট্রেশন সফল হয়েছে!");
+            navigate(from, { replace: true });
+          })
+          .catch((error) => {
+            console.log(error.message);
+            setUser(user);
+          });
       })
       .catch(error => {
-        const errorCode = error.code;
         const errorMessage = error.message;
-      })
-  }
+        toast.error(errorMessage);
+      });
+  };
+  
 
   const handleGoogleLogin = () => {
     signinGoogle()
       .then(result => {
+        toast.success("Google রেজিস্ট্রেশন সফল হয়েছে!");
         navigate(from, { replace: true });
       })
       .catch(error => {
         console.error("Google login failed", error);
+        toast.error("Google login failed", error)
       });
   };
 
@@ -67,6 +91,7 @@ const [showPassword, setShowPassword] = useState(false)
               type="text"
               name="name"
               id="name"
+              required
               placeholder="enter your name"
               className="w-full px-4 py-3 rounded-md border dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
             />
@@ -79,6 +104,7 @@ const [showPassword, setShowPassword] = useState(false)
               type="text"
               name="photo"
               id="photo"
+              required
               placeholder="enter your photo"
               className="w-full px-4 py-3 rounded-md border dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
             />
@@ -91,6 +117,7 @@ const [showPassword, setShowPassword] = useState(false)
               type="email"
               name="email"
               id="email"
+              required
               placeholder="enter your email"
               className="w-full px-4 py-3 rounded-md border dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
             />
@@ -105,6 +132,7 @@ const [showPassword, setShowPassword] = useState(false)
                         name="password"
                         id="password"
                         placeholder="Password"
+                        required
                         className="w-full px-4 py-3 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
                       />
                       <button

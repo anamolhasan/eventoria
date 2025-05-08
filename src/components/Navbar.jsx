@@ -3,6 +3,7 @@ import NavHeader from "./NavHeader";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 import { FaUser } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
   const { user, signOutUser } = useContext(AuthContext);
@@ -11,7 +12,7 @@ const Navbar = () => {
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        alert("sign out successfully");
+       toast.dismiss("sign out successfully");
       })
       .catch((error) => {
         console.log(error);

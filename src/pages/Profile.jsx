@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../provider/AuthContext'
 import { getAuth } from 'firebase/auth'
 import { Helmet } from 'react-helmet'
+import { toast } from 'react-toastify'
 
 const Profile = () => {
   const {user,updateUser, setUser} = useContext(AuthContext)
@@ -32,10 +33,10 @@ const Profile = () => {
           ...auth.currentUser, // create a new object to trigger re-render
         };
         setUser(updatedUser); // 🔁 Force re-render
-        alert("✅ Profile updated successfully!");
+        toast.success("✅ Profile updated successfully!");
       })
       .catch(() => {
-        alert("❌ Profile update failed.");
+        toast.error("❌ Profile update failed.");
       });
   };
   

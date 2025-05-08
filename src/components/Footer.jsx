@@ -1,5 +1,6 @@
 import React from 'react'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
+import { Link } from 'react-router'
 
 const Footer = () => {
   return (
@@ -35,10 +36,10 @@ const Footer = () => {
           <h3 className="tracking-wide uppercase dark:text-gray-900">Company</h3>
           <ul className="space-y-1">
             <li>
-              <a rel="noopener noreferrer" href="#">Privacy</a>
+              <Link to={'/privacy'} rel="noopener noreferrer" href="#">Privacy</Link>
             </li>
             <li>
-              <a rel="noopener noreferrer" href="#">Terms of Service</a>
+              <Link to={'/termsAndConditions'} rel="noopener noreferrer" href="#">Terms And Conditions</Link>
             </li>
           </ul>
         </div>
@@ -59,9 +60,15 @@ const Footer = () => {
         <div className="space-y-3">
           <div className="uppercase dark:text-gray-900">Social media</div>
           <div className="flex justify-start text-2xl space-x-3">
+            <a href="https://www.facebook.com/an.am.hsan.2024?mibextid=ZbWKwL" target='blank'className="text-blue-600 text-2xl hover:scale-110 transition">
              <FaFacebook />
-             <FaTwitter />
-              <FaInstagram />
+            </a>
+            <a href="https://twitter.com/yourprofile" target="_blank" rel="noopener noreferrer" className="text-blue-400 text-2xl hover:scale-110 transition">
+        <FaTwitter />
+      </a>
+      <a href="https://instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="text-pink-500 text-2xl hover:scale-110 transition">
+        <FaInstagram />
+      </a>
           </div>
         </div>
       </div>
