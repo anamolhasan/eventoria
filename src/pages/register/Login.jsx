@@ -49,6 +49,7 @@ const Login = () => {
   const handleGoogleLogin = () => {
     signinGoogle()
       .then((result) => {
+         toast.success("Google রেজিস্ট্রেশন সফল হয়েছে!");
         navigate(from, { replace: true });
       })
       .catch((error) => {

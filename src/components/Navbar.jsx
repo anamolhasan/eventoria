@@ -12,7 +12,7 @@ const Navbar = () => {
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        toast.success("Signed out successfully");
+        toast.success("Sign out successfully");
         navigate("/login");
       })
       .catch((error) => {
