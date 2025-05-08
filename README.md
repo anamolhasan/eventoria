@@ -6,7 +6,7 @@
 
 ## 🌐 Live URL
 
-🔗 [Live Demo](https://your-live-site-url.com) <!-- Replace with your actual live site URL -->
+🔗 [Live Demo](https://eventoria-7ab95.web.app/) <!-- Replace with your actual live site URL -->
 
 ## ⭐ Key Features
 
