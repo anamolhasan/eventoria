@@ -29,10 +29,12 @@ const Login = () => {
 
     signinUser(email, password)
       .then((result) => {
+        toast.success('sign in successfully')
         navigate(from, { replace: true });
       })
       .catch((error) => {
         console.log(error);
+        toast.error(error.message)
       });
 
     // signinGoogle(email, password)
