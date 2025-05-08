@@ -1,12 +1,40 @@
-# React + Vite
+# 🎊 Eventoria
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Eventoria** is a modern event management platform built using **React 19**, **Tailwind CSS**, and **Firebase**. It allows users to explore, manage, and participate in events with a smooth and responsive interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Key Features
 
-## Expanding the ESLint configuration
+- ✅ Modern UI with **Tailwind CSS** and **DaisyUI**
+- 🔐 User authentication and data handling via **Firebase**
+- 🔄 Dynamic routing using **React Router v7**
+- 🧠 SEO optimization with **React Helmet**
+- 🔔 Toast notifications using **React Toastify**
+- 🖼️ Beautiful sliders/carousels using **Swiper**
+- 💡 Icon support with **React Icons**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🧰 Tech Stack
+
+| Tech            | Version |
+|-----------------|---------|
+| React           | 19.0.0  |
+| Firebase        | 11.6.1  |
+| Tailwind CSS    | 4.1.5   |
+| DaisyUI         | 5.0.35  |
+| React Router    | 7.5.3   |
+| React Helmet    | 6.1.0   |
+| React Toastify  | 11.0.5  |
+| Swiper          | 11.2.6  |
+| Vite            | 6.3.1   |
+
+---
+
+## 🚀 Getting Started
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/eventoria.git
+   cd eventoria

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { AuthContext } from './AuthContext'
-import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { app } from '../firebase/firebase.config';
 
 const AuthProvider = ( {children}) => {
@@ -37,6 +37,12 @@ const AuthProvider = ( {children}) => {
         });
     };
 
+    // reset password
+    const resetPassword = (email) => {
+      setLoading(true);
+      return sendPasswordResetEmail(auth, email)
+    }
+
     // update profile
     // const updateProfiles = () => {
     //   updatePr
@@ -70,6 +76,7 @@ const AuthProvider = ( {children}) => {
         signinUser,
         signinGoogle,
         updateUser,
+        resetPassword,
         signOutUser
     }
 
