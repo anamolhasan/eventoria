@@ -3,6 +3,11 @@
 **Eventoria** is a modern event management platform built using **React 19**, **Tailwind CSS**, and **Firebase**. It allows users to explore, manage, and participate in events with a smooth and responsive interface.
 
 ---
+## 🔗 Live Demo
+
+👉 [Click here to view the live site](https://your-live-site-link.com)
+
+---
 
 ## ✨ Key Features
 
