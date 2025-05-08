@@ -11,6 +11,7 @@ import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
 import TermsAndConditions from "../pages/TermsAndConditions ";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
+import ForgetPassword from "../pages/ForgetPassword";
 
 export const router = createBrowserRouter([
   {
@@ -65,6 +66,10 @@ export const router = createBrowserRouter([
       {
         path:"privacy",
         Component:PrivacyPolicy
+      },
+      {
+        path:"forget-password",
+        Component: ForgetPassword
       }
     ],
   },

@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 const Login = () => {
   const { user, signinUser, signinGoogle,resetPassword } = useContext(AuthContext) || {};
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
   // if (!user) return <p>Loading user info...</p>;
   // console.log(user)
   const location = useLocation();
@@ -53,23 +54,23 @@ const Login = () => {
       });
   };
 
-  const handleResetPassword = () => {
-    const emailInput = document.getElementById("email");
-    const email = emailInput?.value;
+  // const handleResetPassword = () => {
+  //   const emailInput = document.getElementById("email");
+  //   const email = emailInput?.value;
   
-    if (!email) {
-      toast.warn("Please enter your email first.");
-      return;
-    }
+  //   if (!email) {
+  //     toast.warn("Please enter your email first.");
+  //     return;
+  //   }
   
-    resetPassword(email)
-      .then(() => {
-        toast.success("Password reset email sent! Please check your inbox.");
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      });
-  };
+  //   resetPassword(email)
+  //     .then(() => {
+  //       toast.success("Password reset email sent! Please check your inbox.");
+  //     })
+  //     .catch((error) => {
+  //       toast.error(error.message);
+  //     });
+  // };
   
   const togglePassword = () => {
     setShowPassword(!showPassword);
@@ -84,7 +85,7 @@ const Login = () => {
           content="This is your profile page on Eventoria."
         />
       </Helmet>
-      <div className="w-full bg-gray-200 max-w-md mx-auto my-20 border p-8 space-y-3 rounded-xl dark:bg-gray-50 dark:text-gray-800">
+      <div className="w-full bg-gray-200  max-w-md mx-auto my-20 border p-8 space-y-3 rounded-xl dark:bg-gray-200 dark:text-gray-800">
         <h1 className="text-2xl font-bold text-center">Login</h1>
         <form
           onSubmit={handleLogin}
@@ -100,8 +101,10 @@ const Login = () => {
               type="email"
               name="email"
               id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="enter your email"
-              className="w-full px-4 py-3 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
+              className="w-full px-4 py-3 border rounded-md "
             />
           </div>
           <div className="space-y-1 text-sm">
@@ -125,13 +128,12 @@ const Login = () => {
               </button>
             </div>
             <div className="flex justify-end text-xs dark:text-gray-600">
-              <button
-                type="button"
-                onClick={handleResetPassword}
-                className="text-blue-600 hover:underline"
-              >
-                Forgot Password?
-              </button>
+            <p
+      className="text-blue-600 underline cursor-pointer"
+      onClick={() => navigate(`/forget-password?email=${email}`)}
+    >
+      Forgot Password?
+    </p>
             </div>
           </div>
           <button
